@@ -53,24 +53,29 @@ export function oakTexture() {
 
 export function cardBackTexture(num) {
   const [c, x] = canvas(256, 256);
-  const g = x.createLinearGradient(0, 0, 256, 256); g.addColorStop(0, '#67809a'); g.addColorStop(1, '#4d6277');
-  x.fillStyle = g; x.fillRect(0, 0, 256, 256);
-  x.strokeStyle = 'rgba(255,255,255,.55)'; x.lineWidth = 5; x.strokeRect(10, 10, 236, 236);
-  x.setLineDash([7, 6]); x.strokeStyle = 'rgba(255,255,255,.28)'; x.lineWidth = 2; x.strokeRect(22, 22, 212, 212); x.setLineDash([]);
-  // 放大鏡浮水印
-  x.strokeStyle = 'rgba(255,255,255,.2)'; x.lineWidth = 14; x.beginPath(); x.arc(138, 140, 46, 0, Math.PI * 2); x.stroke();
-  x.beginPath(); x.moveTo(171, 173); x.lineTo(208, 212); x.stroke();
-  x.fillStyle = 'rgba(255,255,255,.35)'; x.font = `bold 20px ${FONT}`; x.textAlign = 'center'; x.fillText('證物', 128, 232);
-  // 紙標籤（格號）
-  x.save(); x.translate(18, 18); x.rotate(-0.04);
-  x.fillStyle = 'rgba(0,0,0,.25)'; x.fillRect(4, 5, 104, 70);
-  x.fillStyle = '#ece1c6'; x.fillRect(0, 0, 104, 70);
-  x.fillStyle = '#c9b98f'; x.fillRect(0, 0, 104, 8);
-  x.fillStyle = '#2a2118'; x.font = `bold 46px ${FONT}`; x.textAlign = 'center'; x.textBaseline = 'middle';
-  x.fillText(String(num), 52, 42);
-  x.restore();
-  return tex(c);
+  const t = tex(c);
+  const drawLabel = () => {
+    x.save(); x.translate(18, 18); x.rotate(-0.04);
+    x.fillStyle = 'rgba(0,0,0,.25)'; x.fillRect(4, 5, 104, 70);
+    x.fillStyle = '#ece1c6'; x.fillRect(0, 0, 104, 70);
+    x.fillStyle = '#c9b98f'; x.fillRect(0, 0, 104, 8);
+    x.fillStyle = '#2a2118'; x.font = `bold 46px ${FONT}`; x.textAlign = 'center'; x.textBaseline = 'middle';
+    x.fillText(String(num), 52, 42);
+    x.restore();
+    t.needsUpdate = true;
+  };
+  x.fillStyle = '#4d6277'; x.fillRect(0, 0, 256, 256);
+  drawLabel();
+  const img = new Image();
+  img.onload = () => {
+    x.clearRect(0, 0, 256, 256);
+    x.drawImage(img, 0, 0, 256, 256);
+    drawLabel();
+  };
+  img.src = '/static/images/back.png';
+  return t;
 }
+
 
 // 正面：圖 + 格號小標籤 + （配對後）持有者符號
 export function drawCardFace(canvasEl, img, num, ownerIdx = null) {
