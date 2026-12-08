@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>記憶大搜查 3D</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+  <script type="importmap">
+  { "imports": { "three": "/static/vendor/three/three.module.js", "three/addons/": "/static/vendor/three/addons/" } }
+  </script>
+</head>
+<body>
+<div id="app">
+  <main id="stageWrap" aria-label="3D 證物桌">
+   <div id="canvasBox">
+    <canvas id="gl" tabindex="0" aria-label="3D 證物桌：方向鍵選牌，Enter 或空白鍵翻牌"></canvas>
+
+    <div id="hudTop">
+      <div id="turnBanner" class="turn" aria-live="polite">
+        <span id="turnDot" class="dot"></span>
+        <span id="turnText">—</span>
+        <span id="phaseText" class="phase"></span>
+      </div>
+      <div id="scoreChips" class="chips" aria-label="分數"></div>
+    </div>
+
+    <div id="toast" role="status" aria-live="polite"></div>
+    <button type="button" id="btnSkipIntro" hidden>跳過開場</button>
+    <div id="noGL" hidden>這個瀏覽器無法啟用 3D（WebGL）。仍可用右側／下方的文字盤面完整遊玩。</div>
+   </div>
+
+    <div id="camBar" role="toolbar" aria-label="視角與演出">
+      <button type="button" data-view="overview" aria-pressed="true" title="快捷鍵 1">全景</button>
+      <button type="button" data-view="top" aria-pressed="false" title="快捷鍵 2">俯視</button>
+      <button type="button" data-view="close" aria-pressed="false" title="快捷鍵 3">特寫</button>
+      <span class="sep"></span>
+      <button type="button" id="btnAuto" aria-pressed="true" title="快捷鍵 C">自動運鏡</button>
+      <button type="button" id="btnSkip" title="快捷鍵 S">跳過動畫</button>
+      <button type="button" id="btnLow" aria-pressed="false" title="降低陰影、粒子與後景裝飾">低效能模式</button>
+    </div>
+  </main>
+
+  <aside id="panel">
+    <header>
+      <h1>記憶大搜查 <small>3D</small></h1>
+      <p id="versionNote" class="muted"></p>
+    </header>
+
+    <section aria-labelledby="h-status">
+      <h2 id="h-status">目前狀態</h2>
+      <p id="nextStep" class="next"></p>
+      <p id="legalText" class="muted"></p>
+      <p id="metaText" class="muted"></p>
+    </section>
+
+    <section aria-labelledby="h-grid">
+      <h2 id="h-grid">證物表（文字盤面・可點選）</h2>
+      <div id="textGrid" role="grid" aria-label="十六格證物桌"></div>
+    </section>
+
+    <section aria-labelledby="h-log">
+      <h2 id="h-log">結果與紀錄</h2>
+      <p id="lastResult" class="result" aria-live="polite">尚未翻牌</p>
+      <ol id="log"></ol>
+    </section>
+
+    <section class="row">
+      <button type="button" id="btnRules">規則與操作</button>
+      <button type="button" id="btnRestart">重新開局</button>
+      <button type="button" id="btnMenu">回到設定</button>
+    </section>
+  </aside>
+</div>
+
+<div id="setup" class="overlay" role="dialog" aria-modal="true" aria-labelledby="setupTitle">
+  <form class="card" id="setupForm">
+    <h2 id="setupTitle">記憶大搜查</h2>
+    <p class="muted">2～4 位搜查員輪流翻開證物卡：十六張、八對。配對成功得 1 分並可再翻；失敗蓋回並換人。</p>
+    <fieldset>
+      <legend>玩家人數</legend>
+      <div class="seg" id="countSeg">
+        <button type="button" data-n="2" aria-pressed="true">2 人</button>
+        <button type="button" data-n="3" aria-pressed="false">3 人</button>
+        <button type="button" data-n="4" aria-pressed="false">4 人</button>
+      </div>
+    </fieldset>
+    <div id="nameInputs"></div>
+    <div class="row"><button type="submit" class="primary" id="btnStart">開始搜查</button>
+    <button type="button" id="btnRules2">規則與版本說明</button></div>
+    <p id="setupErr" class="err" role="alert"></p>
+  </form>
+</div>
+
+<div id="result" class="overlay" role="dialog" aria-modal="true" aria-labelledby="resultTitle" hidden>
+  <div class="card">
+    <h2 id="resultTitle">搜查結束</h2>
+    <p id="resultText" class="big"></p>
+    <ol id="rank"></ol>
+    <p id="resultMeta" class="muted"></p>
+    <div class="row">
+      <button type="button" class="primary" id="btnAgain">再玩一次</button>
+      <button type="button" id="btnViewBoard">查看盤面</button>
+      <button type="button" id="btnMenu2">回到設定</button>
+    </div>
+  </div>
+</div>
+
+<div id="rules" class="overlay" role="dialog" aria-modal="true" aria-labelledby="rulesTitle" hidden>
+  <div class="card wide">
+    <h2 id="rulesTitle">規則與操作</h2>
+    <div id="rulesBody"></div>
+    <div class="row"><button type="button" class="primary" id="btnRulesClose">關閉</button></div>
+  </div>
+</div>
+
+<script type="module" src="/static/js/main.js"></script>
+</body>
+</html>
