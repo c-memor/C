@@ -72,7 +72,7 @@ export function cardBackTexture(num) {
     x.drawImage(img, 0, 0, 256, 256);
     drawLabel();
   };
-  img.src = '/static/images/back.png';
+  img.src = '/static/images/back_1500.png';
   return t;
 }
 
