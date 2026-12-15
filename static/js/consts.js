@@ -1,4 +1,4 @@
-// 共用常數：玩家色票（色相＋形狀＋符號三重辨識）、證物名稱、場景尺度
+// 共用常數：玩家色票（色相＋形狀＋符號三重辨識）、卡牌名稱、場景尺度
 export const PLAYER_STYLES = [
   { color: 0xf28c28, css: '#f28c28', shape: 'circle',   glyph: '●', cname: '橙' },
   { color: 0x1fb5a8, css: '#1fb5a8', shape: 'triangle', glyph: '▲', cname: '青' },
@@ -7,12 +7,12 @@ export const PLAYER_STYLES = [
 ];
 // pair_id 0..7 對應 images/front_1..8.png；字母＋簡短描述，讓非視覺資訊等義
 export const PAIRS = [
-  { letter: 'A', name: '黑帽少女' }, { letter: 'B', name: '國語課本' },
-  { letter: 'C', name: '綠髮少女' }, { letter: 'D', name: '數學藍髮' },
-  { letter: 'E', name: '墨鏡鈔票' }, { letter: 'F', name: '護目鏡' },
-  { letter: 'G', name: '機密檔案' }, { letter: 'H', name: '愛心筆記' },
+  { letter: 'A', name: '音樂系' }, { letter: 'B', name: '國文系' },
+  { letter: 'C', name: '體育系' }, { letter: 'D', name: '教育系' },
+  { letter: 'E', name: '經管系' }, { letter: 'F', name: '生態系' },
+  { letter: 'G', name: '視設系' }, { letter: 'H', name: '諮輔系' },
 ];
-export const pairText = (id) => `證物${PAIRS[id].letter}「${PAIRS[id].name}」`;
+export const pairText = (id) => `卡牌${PAIRS[id].letter}「${PAIRS[id].name}」`;
 
 // 場景單位：1 = 一個卡槽寬
 export const SLOT = 1.0;
